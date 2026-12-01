@@ -1,0 +1,60 @@
+body {
+    font-family: sans-serif;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+.campo {
+    margin-bottom: 12px;
+}
+
+.campo label {
+    display: block;
+}
+
+.campo input {
+    width: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+/* Campo incorrecto: rojo */
+.campo input.invalido {
+    border: 2px solid red;
+}
+
+/* Campo correcto (solo cuando todo el formulario es válido): verde */
+.campo input.valido {
+    border: 2px solid green;
+}
+
+/* Avisos de cada campo */
+.aviso {
+    display: none;
+    color: red;
+}
+
+.aviso.visible {
+    display: block;
+}
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* Mensaje de estado (éxito o error) */
+.mensaje {
+    margin-top: 12px;
+}
+
+.mensaje.exito {
+    color: green;
+}
+
+.mensaje.error {
+    color: red;
+}
