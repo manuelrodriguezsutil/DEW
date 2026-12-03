@@ -77,11 +77,10 @@ const inputs = document.querySelectorAll("#formulario input");
 const campoPassword = document.querySelector("#password");
 const campoPasswordRepetida = document.querySelector("#passwordRepetida");
 const mensajeEstado = document.querySelector("#mensajeEstado");
+const respuestasHTML = document.querySelector("#respuestas");
 
 // Teclas ignoradas para la validación
 const teclasNavegacion = ["Tab", "Shift"];
-
-const urlServidor = "http://localhost:8000/";
 
 // Relación entre el name de cada campo del formulario y su clave en el objeto JSON del servidor
 const clavesServidor = {
@@ -130,16 +129,19 @@ document.querySelector("#formulario").addEventListener("submit", (evento) => {
 });
 
 // 1. Obtener desde .json (GET-JSON)
+const url1 = "https://raw.githubusercontent.com/manuelrodriguezsutil/DEW/refs/heads/main/info.json";
 document.querySelector("#botonGetJson").addEventListener("click", () => {
-    pedirServidor(`${urlServidor}datos.json`)
+    pedirServidor(url1)
         .then(data => {
             console.log(data);
-            mostrarDatosRecibidos(data, "del archivo JSON");
+            mostrarDatosRecibidos(data[0], "del archivo JSON");
         })
         .catch(error => mostrarMensaje(error.message, "error"));
 });
 
 // 2. Publicar en .php (POST-PHP): el servidor devuelve el mismo objeto que recibe
+const urlServidor = "http://lanzarote.lan/dew/";
+
 document.querySelector("#botonPostPhp").addEventListener("click", () => {
     publicar("process.php", "ha sido recibido y devuelto por el servidor PHP");
 });
@@ -196,7 +198,7 @@ function validarTodo() {
     // Recorrer todos los campos y validarlos uno a uno
     inputs.forEach((input) => {
         if (!validar(input)) {
-            todoValido = false; 
+            todoValido = false;
         }
     });
 
@@ -334,7 +336,9 @@ function mostrarDatosRecibidos(objeto, origen) {
 
     if (validarTodo()) {
         mostrarMensaje(`Datos obtenidos ${origen} correctamente.`);
+        respuestasHTML.textContent = JSON.stringify(objeto);
     } else {
+        respuestasHTML.textContent = "";
         mostrarMensaje(`Datos obtenidos ${origen}, pero algunos no son válidos: revisa los campos en rojo.`, "error");
     }
 }
