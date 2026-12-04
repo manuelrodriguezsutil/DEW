@@ -58,3 +58,51 @@ body {
 .mensaje.error {
     color: red;
 }
+
+/* Botones */
+.botones button {
+    flex: 1 1 180px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: cornflowerblue;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botones button:hover {
+    background-color: royalblue;
+}
+
+/* Contorno visible al moverse con el teclado (Tab) */
+.botones button:focus-visible {
+    outline: 3px solid lightskyblue;
+    outline-offset: 2px;
+}
+
+#botonGuardar,
+#botonRecuperar {
+    background-color: seagreen;
+}
+
+#botonGuardar:hover,
+#botonRecuperar:hover {
+    background-color: darkgreen;
+}
+
+/* Respuesta del servidor */
+#respuestas {
+    white-space: pre-wrap;
+    word-break: break-all;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #f4f4f4;
+    font-size: 14px;
+}
+
+/* Sin respuesta no se muestra el recuadro gris vacío */
+#respuestas:empty {
+    display: none;
+}

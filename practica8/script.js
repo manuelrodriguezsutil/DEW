@@ -136,7 +136,10 @@ document.querySelector("#botonGetJson").addEventListener("click", () => {
             console.log(data);
             mostrarDatosRecibidos(data[0], "del archivo JSON");
         })
-        .catch(error => mostrarMensaje(error.message, "error"));
+        .catch(error => {
+            mostrarMensaje(error.message, "error");
+            respuestasHTML.textContent = "";
+        });
 });
 
 // 2. Publicar en .php (POST-PHP): el servidor devuelve el mismo objeto que recibe
@@ -153,7 +156,10 @@ document.querySelector("#botonGetPhp").addEventListener("click", () => {
             console.log(data);
             mostrarDatosRecibidos(data, "del servidor PHP");
         })
-        .catch(error => mostrarMensaje(error.message, "error"));
+        .catch(error => {
+            mostrarMensaje(error.message, "error");
+            respuestasHTML.textContent = "";
+        });
 });
 
 // 4. Publicar base de datos (POST-SQL)
@@ -175,7 +181,10 @@ document.querySelector("#botonGetSql").addEventListener("click", () => {
             console.log(data);
             mostrarDatosRecibidos(data, "de la base de datos");
         })
-        .catch(error => mostrarMensaje(error.message, "error"));
+        .catch(error => {
+            mostrarMensaje(error.message, "error");
+            respuestasHTML.textContent = "";
+        });
 });
 
 // Si es incorrecto lo pone en rojo y muestra su aviso. Devuelve true o false
@@ -321,8 +330,12 @@ function publicar(archivo, textoExito) {
             console.log(data);
             limpiarFormulario();
             mostrarMensaje(`${data.nombre} ${data.apellido} (${data.dni}) ${textoExito}.`);
+            respuestasHTML.textContent = JSON.stringify(data, null, 4);
         })
-        .catch(error => mostrarMensaje(error.message, "error"));
+        .catch(error => {
+            mostrarMensaje(error.message, "error");
+            respuestasHTML.textContent = "";
+        });
 }
 
 // Escribe en el formulario el objeto recibido (sobrescribiendo lo que hubiera) y lo valida
@@ -336,7 +349,7 @@ function mostrarDatosRecibidos(objeto, origen) {
 
     if (validarTodo()) {
         mostrarMensaje(`Datos obtenidos ${origen} correctamente.`);
-        respuestasHTML.textContent = JSON.stringify(objeto);
+        respuestasHTML.textContent = JSON.stringify(objeto, null, 4);
     } else {
         respuestasHTML.textContent = "";
         mostrarMensaje(`Datos obtenidos ${origen}, pero algunos no son válidos: revisa los campos en rojo.`, "error");
